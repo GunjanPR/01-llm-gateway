@@ -1,0 +1,12 @@
+{"round": 1, "label": "before-a86949b", "commit": "a86949b", "n": 3000, "errors": 0, "rps": 147.27751547897716, "p50_ms": 191.73200000022916, "gw_cpu_ms_per_req": 6.723958333333333}
+{"round": 1, "label": "after-cacf4ef", "commit": "cacf4ef", "n": 3000, "errors": 0, "rps": 171.12048805753548, "p50_ms": 133.06330000068556, "gw_cpu_ms_per_req": 0.7395833333333334}
+{"round": 1, "label": "main-default", "commit": "main", "n": 3000, "errors": 0, "rps": 170.97405205459785, "p50_ms": 134.27189999947586, "gw_cpu_ms_per_req": 0.9010416666666666}
+{"round": 1, "label": "main-httpx-transport", "commit": "main", "n": 3000, "errors": 0, "rps": 160.21599936515693, "p50_ms": 161.06390000004467, "gw_cpu_ms_per_req": 6.177083333333333}
+{"round": 2, "label": "before-a86949b", "commit": "a86949b", "n": 3000, "errors": 0, "rps": 151.88450548293244, "p50_ms": 186.81369999922026, "gw_cpu_ms_per_req": 6.510416666666667}
+{"round": 2, "label": "after-cacf4ef", "commit": "cacf4ef", "n": 3000, "errors": 0, "rps": 172.49895603631944, "p50_ms": 135.63090000025113, "gw_cpu_ms_per_req": 0.9010416666666666}
+{"round": 2, "label": "main-default", "commit": "main", "n": 3000, "errors": 0, "rps": 173.87214673344516, "p50_ms": 130.11199999982637, "gw_cpu_ms_per_req": 0.828125}
+{"round": 2, "label": "main-httpx-transport", "commit": "main", "n": 3000, "errors": 0, "rps": 161.99620274421386, "p50_ms": 154.57249999963096, "gw_cpu_ms_per_req": 6.119791666666667}
+{"round": 3, "label": "before-a86949b", "commit": "a86949b", "n": 3000, "errors": 0, "rps": 149.50574894456616, "p50_ms": 189.4932000004701, "gw_cpu_ms_per_req": 6.598958333333333}
+{"round": 3, "label": "after-cacf4ef", "commit": "cacf4ef", "n": 3000, "errors": 0, "rps": 171.48254139390536, "p50_ms": 132.62140000006184, "gw_cpu_ms_per_req": 0.859375}
+{"round": 3, "label": "main-default", "commit": "main", "n": 3000, "errors": 0, "rps": 165.4142291547527, "p50_ms": 141.59050000034767, "gw_cpu_ms_per_req": 0.7604166666666666}
+{"round": 3, "label": "main-httpx-transport", "commit": "main", "n": 3000, "errors": 0, "rps": 156.37599996196826, "p50_ms": 159.48060000027908, "gw_cpu_ms_per_req": 6.302083333333333}

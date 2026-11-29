@@ -1,0 +1,4 @@
+{"round": 1, "label": "before-3de4f30", "backend_calls": 180.0, "errors": 0, "rps": 33.84437922914455, "p50_s": 0.03638589999991382, "p95_s": 4.012384799999381, "cache_hits": 220}
+{"round": 1, "label": "after-main", "backend_calls": 86.0, "errors": 0, "rps": 67.09679289407927, "p50_s": 0.6179898999998841, "p95_s": 2.069718499999908, "cache_hits": 230}
+{"round": 2, "label": "before-3de4f30", "backend_calls": 180.0, "errors": 0, "rps": 33.65536752208202, "p50_s": 0.03469459999996616, "p95_s": 4.059316500000023, "cache_hits": 220}
+{"round": 2, "label": "after-main", "backend_calls": 86.0, "errors": 0, "rps": 66.45316151912688, "p50_s": 0.48125230000005104, "p95_s": 2.1742054000005737, "cache_hits": 238}

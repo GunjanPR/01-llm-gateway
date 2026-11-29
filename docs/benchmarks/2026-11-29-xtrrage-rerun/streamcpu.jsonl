@@ -1,0 +1,6 @@
+{"round": 1, "mode": "off", "n": 1000, "errors": 0, "cpu_ms_per_req": 1.84375}
+{"round": 1, "mode": "redact", "n": 1000, "errors": 0, "cpu_ms_per_req": 2.546875}
+{"round": 2, "mode": "off", "n": 1000, "errors": 0, "cpu_ms_per_req": 1.5625}
+{"round": 2, "mode": "redact", "n": 1000, "errors": 0, "cpu_ms_per_req": 2.3125}
+{"round": 3, "mode": "off", "n": 1000, "errors": 0, "cpu_ms_per_req": 1.640625}
+{"round": 3, "mode": "redact", "n": 1000, "errors": 0, "cpu_ms_per_req": 2.59375}
