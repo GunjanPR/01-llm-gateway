@@ -5,13 +5,15 @@ from this repo; copy what you want from here.
 
 ## Final bullets (XYZ format)
 
-Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number comes
-from the README or the detailed bullets below, as measured on main on 2026-11-29.
+Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number was
+measured on one desktop, XTRRAGE (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB), with each before and
+after run on that same machine (re-runs of 2026-11-27 and 2026-11-29). Older laptop numbers in the
+detailed bullets below are kept for history only.
 
-- Held gateway overhead to **+0.9 ms at p50 vs +17.1 ms for LiteLLM proxy** (same GPU and model, 0 errors in 3,100 requests), by building an OpenAI-compatible FastAPI gateway with plain ASGI middleware, an aiohttp transport, Redis caching and Prometheus/OpenTelemetry instrumentation.
-- Identified a **5.8× throughput gain at 16 concurrent clients** (26.1 vs 4.5 req/s, Qwen2.5-3B on an RTX 5070 Ti), by benchmarking vLLM's batching against Ollama behind the gateway, with no measurable gateway cost in front of either.
-- Raised goodput **10× under 3× overload (1.9 → 19.3 req/s, the server's maximum)** and kept **100% availability (469/469 requests)** when a backend was killed mid-run, by adding load shedding with spillover, cancel-on-disconnect, retries and circuit breakers.
-- Cut leaked PII in streamed answers from **2,010 of 2,010 entities to 0** on a 500-answer benchmark (about 11 µs CPU per chunk), by writing a chunk-safe redactor verified against one-shot redaction with property-based tests.
+- Held gateway overhead to **+0.9 ms at p50 vs +17.1 ms for LiteLLM proxy** (same GPU and model, 0 errors in 3,100 requests), by building an OpenAI-compatible FastAPI gateway and cutting its CPU per uncached request **87% (6.61 → 0.83 ms)** with plain ASGI middleware and an aiohttp transport.
+- Identified a **5.8× throughput gain at 16 concurrent clients** (26.1 vs 4.5 req/s, Qwen2.5-3B), by benchmarking vLLM's batching against Ollama behind the gateway, with no measurable gateway cost in front of either.
+- Raised goodput **10× under 3× overload (1.83 → 19.1 req/s, the server's maximum; 38.3 req/s on two servers)** and kept **100% availability (2,531/2,531 requests)** when the primary backend was killed mid-run, by adding load shedding with spillover, cancel-on-disconnect, retries and circuit breakers.
+- Cut leaked PII in streamed answers from **2,010 of 2,010 entities to 0** on a 500-answer benchmark (about 4 µs CPU per chunk), by writing a chunk-safe redactor verified against one-shot redaction with property-based tests.
 
 ## Detailed bullets and sources
 

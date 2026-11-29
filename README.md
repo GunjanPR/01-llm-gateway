@@ -4,6 +4,20 @@ An OpenAI-compatible gateway in front of vLLM/Ollama (and optional hosted APIs).
 
 > Part of the Live Projects portfolio. See [SHARED_STANDARDS.md](../SHARED_STANDARDS.md) for conventions and the milestone definition of done.
 
+## Re-measured on one desktop (2026-11-29)
+
+Every before/after below was run on the same machine in one session (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB, Ollama 0.40.19); the "before" code is the original commit, checked out and run there. Details: [summary.md](docs/benchmarks/2026-11-29-xtrrage-rerun/summary.md).
+
+| Metric | Before | After |
+|---|---|---|
+| Goodput at 3× overload, 1 server / 2 servers | 1.83 / 1.75 req/s | **19.1 / 38.3 req/s** |
+| Failover, primary killed mid-run | not measured | **2,531/2,531 succeeded** |
+| Streamed PII entities leaked (500 answers) | 2,010 / 2,010 | **0 / 2,010**, ~4 µs CPU per chunk |
+| Gateway CPU per uncached request | 6.61 ms | **0.83 ms (−87%)** |
+| Request coalescing: backend calls / throughput | 180 / 33.8 req/s | **86 / 66.8 req/s** |
+
+The overload, CPU and coalescing runs use mock backends to isolate the gateway. On Windows the old httpx transport costs about 6 ms per request, so the CPU saving is larger than on the Linux VM (3.98 → 1.61 ms).
+
 ## Overview
 
 Applications that call LLMs directly end up re-implementing auth, retries, caching, and
