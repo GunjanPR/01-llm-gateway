@@ -3,6 +3,18 @@
 Every number here is measured; the source is linked. The Resumes folder is not edited
 from this repo; copy what you want from here.
 
+## Final bullets (XYZ format)
+
+Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number comes
+from the README or the detailed bullets below, as measured on main on 2026-11-29.
+
+- Held gateway overhead to **+0.9 ms at p50 vs +17.1 ms for LiteLLM proxy** (same GPU and model, 0 errors in 3,100 requests), by building an OpenAI-compatible FastAPI gateway with plain ASGI middleware, an aiohttp transport, Redis caching and Prometheus/OpenTelemetry instrumentation.
+- Identified a **5.8× throughput gain at 16 concurrent clients** (26.1 vs 4.5 req/s, Qwen2.5-3B on an RTX 5070 Ti), by benchmarking vLLM's batching against Ollama behind the gateway, with no measurable gateway cost in front of either.
+- Raised goodput **10× under 3× overload (1.9 → 19.3 req/s, the server's maximum)** and kept **100% availability (469/469 requests)** when a backend was killed mid-run, by adding load shedding with spillover, cancel-on-disconnect, retries and circuit breakers.
+- Cut leaked PII in streamed answers from **2,010 of 2,010 entities to 0** on a 500-answer benchmark (about 11 µs CPU per chunk), by writing a chunk-safe redactor verified against one-shot redaction with property-based tests.
+
+## Detailed bullets and sources
+
 - Built an OpenAI-compatible LLM gateway (FastAPI, Redis, PostgreSQL, Prometheus/Grafana,
   OpenTelemetry) in front of Ollama/vLLM with cost/latency/quality routing, retries,
   circuit breakers, exact and semantic caching, PII guardrails and a per-tenant usage
